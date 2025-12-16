@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greensip Coffees - Fresh Coffee from Coimbatore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        nav {
+            background: #2c5f2d;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        .logo {
+            font-size: 1.3rem;
+            margin-right: auto;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #2c5f2d;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c5f2d;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #2c5f2d;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        .cta-button:hover {
+            background: #1e4620;
+        }
+        
+        .form-placeholder {
+            background: #f4f4f4;
+            border: 2px dashed #999;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+        
+        .info-box {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-left: 4px solid #2c5f2d;
+            margin-top: 2rem;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .thank-you-message {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .thank-you-message h1 {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="logo">Greensip Coffees</li>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="container">
+            <h1>Fresh Coffee from Coimbatore, Delivered to Your Door</h1>
+            
+            <p>Greensip Coffees brings you premium coffee blends sourced from local estates. We roast in small batches to keep the flavor fresh. Whether you're new to specialty coffee or a longtime enthusiast, we help you discover your perfect cup.</p>
+            
+            <ul>
+                <li>Hand-roasted coffee from Coimbatore estates</li>
+                <li>Small-batch quality in every pack</li>
+                <li>Flexible subscription options available</li>
+            </ul>
+            
+            <a href="#" class="cta-button" onclick="showPage('contact')">Get Coffee Trial</a>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="container">
+            <h2>Request Your Coffee Trial Pack</h2>
+            
+            <p>Fill out the form below and we'll send you details about our trial pack.</p>
+            
+            <div class="form-placeholder">
+                <p><strong>[INSERT GOOGLE FORM HERE]</strong></p>
+                <p style="margin-top: 1rem; color: #666;">Embed your Google Form iframe or link in this section</p>
+                <button class="cta-button" onclick="showPage('thankyou')" style="margin-top: 1rem; border: none; cursor: pointer;">Submit Form (Demo)</button>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>After you submit:</strong></p>
+                <ul>
+                    <li>You'll receive a confirmation email within 24 hours</li>
+                    <li>Our team will contact you with trial pack details</li>
+                    <li>You can choose your preferred coffee type and delivery date</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- THANK YOU PAGE -->
+    <div id="thankyou" class="page">
+        <div class="container thank-you-message">
+            <h1>Thank you for your interest in Greensip Coffees.</h1>
+            <p>Your request has been received. We'll get back to you within 24 hours with details about your coffee trial pack.</p>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
